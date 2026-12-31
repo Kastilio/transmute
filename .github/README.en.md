@@ -21,8 +21,6 @@
 | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
 
-Want to support us or follow along? Give us a star or jump in and contribute!
-
 ## Features
 
 - **Privacy first**: Files are processed on your own server and never sent to third parties
@@ -70,13 +68,3 @@ The full list of supported formats and conversion pairs is available in the app'
 
 ## API Documentation
 When the app is running the API docs are available at http://TRANSMUTE_IP:3313/api/docs
-
-## Contributing
-
-Transmute is human-led and maintainer-reviewed. See the [contributing guide](https://github.com/Kastilio/transmute?tab=contributing-ov-file) for how to get involved.
-
-### Our Awesome Contributors
-
-<a href="https://github.com/Kastilio/transmute/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Kastilio/transmute" alt="Image with all contributors"/>
-</a>

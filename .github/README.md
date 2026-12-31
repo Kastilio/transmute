@@ -21,8 +21,6 @@
 | --- | --- | --- | --- |
 | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
 
-Хотите поддержать проект или следить за ним? Поставьте звёздочку или участвуйте в развитии!
-
 ## Возможности
 
 - **Приватность прежде всего**: файлы обрабатываются на вашем собственном сервере и никогда не передаются третьим лицам
@@ -70,13 +68,3 @@ wget "https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/docke
 
 ## Документация API
 Когда приложение запущено, документация API доступна по адресу http://TRANSMUTE_IP:3313/api/docs
-
-## Участие в развитии
-
-Transmute развивается людьми, а изменения ревьюит мейнтейнер. Смотрите [руководство по участию](https://github.com/Kastilio/transmute?tab=contributing-ov-file), чтобы узнать, как присоединиться.
-
-### Наши awesome-контрибьюторы
-
-<a href="https://github.com/Kastilio/transmute/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Kastilio/transmute" alt="Изображение со всеми контрибьюторами"/>
-</a>
