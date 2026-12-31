@@ -1,41 +1,43 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Pages
 
-This folder contains route-level screens for the frontend.
+В этой папке находятся экраны уровня маршрутов frontend.
 
-## Purpose
+## Назначение
 
-- Implement user-facing workflows such as authentication, conversion, history, files, settings, and account management.
-- Own page-specific state, effects, and API orchestration.
-- Provide the rendered content for routes declared in `App.tsx`.
+- Реализуют пользовательские сценарии: аутентификацию, конвертацию, историю, файлы, настройки и управление аккаунтом.
+- Отвечают за состояние страниц, эффекты и оркестрацию API.
+- Предоставляют отображаемое содержимое для маршрутов, объявленных в `App.tsx`.
 
-## Contents
+## Содержимое
 
-- `Auth.tsx`: sign-in and bootstrap flow.
-- `Converter.tsx`: upload and conversion workflow.
-- `Files.tsx`: uploaded file management.
-- `History.tsx`: previously converted output history.
-- `Settings.tsx`: user preferences and app settings UI.
-- `Account.tsx`: account and API key management.
-- `Users.tsx`: admin-only user management.
-- `NotFound.tsx`: fallback route.
+- `Auth.tsx`: вход и процесс инициализации.
+- `Converter.tsx`: сценарий загрузки и конвертации.
+- `Files.tsx`: управление загруженными файлами.
+- `History.tsx`: история ранее конвертированных результатов.
+- `Settings.tsx`: UI пользовательских предпочтений и настроек приложения.
+- `Account.tsx`: управление аккаунтом и API-ключами.
+- `Users.tsx`: управление пользователями только для администраторов.
+- `NotFound.tsx`: резервный маршрут.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Put route-specific data fetching, state management, and orchestration here.
-- Use shared components for repeated UI instead of duplicating layout fragments across screens.
-- Use helpers from `utils/` for API requests and downloads.
-- Keep route guards in `App.tsx`; page files should focus on the screen behavior after access is granted.
+- Размещайте здесь загрузку данных, управление состоянием и оркестрацию, специфичные для маршрута.
+- Используйте общие компоненты для повторяющегося UI вместо дублирования фрагментов макета между экранами.
+- Используйте хелперы из `utils/` для API-запросов и загрузок.
+- Держите защиту маршрутов в `App.tsx`; файлы страниц должны описывать поведение экрана после предоставления доступа.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Handle loading, empty, success, and failure states explicitly.
-- Keep page modules readable by extracting repeated UI into `components/`.
-- Avoid reaching into browser storage or auth headers directly when the utility layer already covers it.
-- If multiple pages need the same behavior, consider extracting a hook or utility before copying logic.
+- Явно обрабатывайте состояния загрузки, пустоты, успеха и ошибки.
+- Поддерживайте читаемость модулей страниц, вынося повторяющийся UI в `components/`.
+- Не обращайтесь напрямую к хранилищу браузера или заголовкам аутентификации, когда это уже покрывает слой утилит.
+- Если одно и то же поведение нужно нескольким страницам, подумайте о выносе хука или утилиты, прежде чем копировать логику.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update the page component.
-2. Wire route changes in `App.tsx` if needed.
-3. Reuse contexts and API helpers rather than rebuilding global logic locally.
-4. Extract shared UI or helper code when duplication starts to appear.
+1. Добавьте или обновите компонент страницы.
+2. При необходимости подключите изменение маршрута в `App.tsx`.
+3. Переиспользуйте контексты и хелперы API вместо локального пересоздания глобальной логики.
+4. Выносите общий UI или вспомогательный код, как только появляется дублирование.

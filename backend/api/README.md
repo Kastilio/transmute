@@ -1,38 +1,40 @@
+**Язык:** Русский | [English](README.en.md)
+
 # API
 
-This package defines the FastAPI HTTP surface for the backend.
+Этот пакет определяет HTTP-интерфейс FastAPI для бэкенда.
 
-## Purpose
+## Назначение
 
-- Assemble the application's routers into a single API entrypoint.
-- Define request and response schemas used by route handlers.
-- Provide FastAPI dependency functions for authentication and shared database access.
-- Keep HTTP concerns separate from lower-level business logic in `core`, `db`, `registry`, and `converters`.
+- Собирать роутеры приложения в единую точку входа API.
+- Определять схемы запросов и ответов, используемые обработчиками маршрутов.
+- Предоставлять зависимости FastAPI для аутентификации и общего доступа к базе данных.
+- Отделять HTTP-логику от бизнес-логики нижних уровней в `core`, `db`, `registry` и `converters`.
 
-## Contents
+## Состав
 
-- `__init__.py`: builds the top-level `APIRouter` and registers route modules.
-- `deps.py`: shared FastAPI dependencies for auth, current user resolution, and singleton-style DB access.
-- `schemas.py`: Pydantic models used by the API layer.
-- `routes/`: endpoint modules grouped by resource or feature area.
+- `__init__.py`: создаёт верхнеуровневый `APIRouter` и регистрирует модули маршрутов.
+- `deps.py`: общие зависимости FastAPI для аутентификации, определения текущего пользователя и доступа к БД в стиле синглтона.
+- `schemas.py`: модели Pydantic, используемые слоем API.
+- `routes/`: модули эндпоинтов, сгруппированные по ресурсам или функциональным областям.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Add new endpoints as a route module under `routes/` when the feature exposes HTTP behavior.
-- Put shared auth, user, or database dependency wiring in `deps.py` instead of duplicating it in handlers.
-- Keep route handlers thin: validate inputs, call lower-level helpers, and map failures to HTTP responses.
-- Prefer response models in `schemas.py` for anything reused or non-trivial.
-- Reuse existing tags and route prefixes unless the new feature is a clearly separate resource.
+- Добавляйте новые эндпоинты как модуль маршрута в `routes/`, когда функция предоставляет HTTP-поведение.
+- Размещайте общую настройку зависимостей аутентификации, пользователей или базы данных в `deps.py`, а не дублируйте её в обработчиках.
+- Делайте обработчики маршрутов тонкими: проверяйте входные данные, вызывайте вспомогательные функции нижних уровней и преобразуйте ошибки в HTTP-ответы.
+- Используйте модели ответа из `schemas.py` для всего, что переиспользуется или не является тривиальным.
+- Переиспользуйте существующие теги и префиксы маршрутов, если только новая функция не представляет собой явно отдельный ресурс.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- If a change is about file system safety, metadata cleanup, or shared utilities, it probably belongs in `core` rather than here.
-- If a change is about SQLite persistence, add it to the relevant class in `db` and consume it through `deps.py`.
-- If a change adds a new conversion capability, implement the converter in `converters`, let `registry` discover it, and only expose the new behavior through routes if the HTTP contract changes.
-- Keep exceptions explicit. Route code should raise `HTTPException` for user-facing failures rather than leaking raw Python errors.
+- Если изменение касается безопасности файловой системы, очистки метаданных или общих утилит — оно, вероятно, должно находиться в `core`, а не здесь.
+- Если изменение касается сохранения данных в SQLite — добавьте его в соответствующий класс в `db` и используйте через `deps.py`.
+- Если изменение добавляет новую возможность конвертации, реализуйте конвертер в `converters`, позвольте `registry` обнаружить его, и выводите новое поведение на маршруты только если меняется HTTP-контракт.
+- Делайте исключения явными. Код маршрутов должен выбрасывать `HTTPException` для ошибок, видимых пользователю, а не раскрывать сырые ошибки Python.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Define or update a schema in `schemas.py` if the request or response shape changes.
-2. Add or modify the route handler in `routes/`.
-3. Reuse dependencies from `deps.py` for DB instances and authenticated users.
+1. Определите или обновите схему в `schemas.py`, если меняется структура запроса или ответа.
+2. Добавьте или измените обработчик маршрута в `routes/`.
+3. Переиспользуйте зависимости из `deps.py` для экземпляров БД и аутентифицированных пользователей.

@@ -1,38 +1,40 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Core
 
-This package contains backend-wide utilities, configuration, and shared application services.
+Этот пакет содержит утилиты, конфигурацию и общие сервисы приложения для всего бэкенда.
 
-## Purpose
+## Назначение
 
-- Centralize settings, logging, auth helpers, media type aliases, and reusable helper functions.
-- Keep cross-cutting concerns out of route handlers, converters, and database classes.
-- Provide stable imports for the rest of the backend through `core.__init__`.
+- Централизовать настройки, логирование, вспомогательные функции аутентификации, алиасы типов media и переиспользуемые хелперы.
+- Выносить сквозные задачи из обработчиков маршрутов, конвертеров и классов базы данных.
+- Предоставлять стабильные импорты для остальной части бэкенда через `core.__init__`.
 
-## Contents
+## Состав
 
-- `settings.py`: application configuration and derived runtime paths.
-- `logging.py`: central logging setup based on uvicorn's default log configuration.
-- `auth.py`: token and password-related auth helpers.
-- `media_types.py`: alias mapping and normalization support for media types.
-- `helper_functions.py`: shared filesystem, validation, hashing, and cleanup helpers.
-- `__init__.py`: curated exports for commonly used core utilities.
+- `settings.py`: конфигурация приложения и производные пути времени выполнения.
+- `logging.py`: центральная настройка логирования на основе конфигурации логов uvicorn по умолчанию.
+- `auth.py`: вспомогательные функции аутентификации, связанные с токенами и паролями.
+- `media_types.py`: сопоставление алиасов и поддержка нормализации типов media.
+- `helper_functions.py`: общие хелперы для работы с файловой системой, валидации, хеширования и очистки.
+- `__init__.py`: курируемые экспорты часто используемых утилит core.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Put shared logic here only if it is genuinely used across multiple backend areas.
-- Keep this package dependency-light. Avoid importing route modules or registry code into `core`.
-- Use `settings.py` for runtime configuration and derived paths rather than hard-coding directories elsewhere.
+- Размещайте общую логику здесь, только если она действительно используется в нескольких областях бэкенда.
+- Делайте этот пакет с минимальными зависимостями. Избегайте импорта модулей маршрутов или кода реестра в `core`.
+- Используйте `settings.py` для конфигурации времени выполнения и производных путей, а не жёстко задавайте директории в других местах.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- If a helper needs request-specific behavior or HTTP exceptions, check whether it truly belongs here or in the API layer.
-- Keep exported helpers in `__init__.py` intentional. Re-export only the pieces meant for broad use.
-- Favor pure utility functions where possible, especially for validation and normalization code.
-- Be cautious with changes here: this package is imported broadly across the backend.
+- Если хелперу нужно поведение, привязанное к запросу, или HTTP-исключения, проверьте, действительно ли ему место здесь, или в слое API.
+- Осознанно относитесь к хелперам, экспортируемым в `__init__.py`. Реэкспортируйте только то, что предназначено для широкого использования.
+- По возможности отдавайте предпочтение чистым утилитарным функциям, особенно для кода валидации и нормализации.
+- Будьте осторожны с изменениями здесь: этот пакет широко импортируется по всему бэкенду.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update a shared utility, config object, or helper module.
-2. Re-export it from `__init__.py` only if it should be used widely.
-3. Update tests that cover the helper behavior.
-4. Keep new code generic enough to be reused by routes, DB classes, or background tasks.
+1. Добавьте или обновите общую утилиту, объект конфигурации или вспомогательный модуль.
+2. Реэкспортируйте его из `__init__.py`, только если он должен использоваться повсеместно.
+3. Обновите тесты, покрывающие поведение хелпера.
+4. Делайте новый код достаточно общим, чтобы его могли переиспользовать маршруты, классы БД или фоновые задачи.

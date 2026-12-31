@@ -1,98 +1,82 @@
+**Язык:** Русский | [English](README.en.md)
+
 <h1>
   <picture height=23px>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/brand/beaker-black.svg" height=23px />
-    <img alt="Transmute logo, a small flask" src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-black.svg" height=23px />
+    <img alt="Логотип Transmute, небольшая колба" src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
   </picture>
   Transmute
 </h1>
 
-[![License](https://img.shields.io/badge/license-MIT-green?logo=git&logoColor=white)](https://github.com/transmute-app/transmute/blob/main/LICENSE)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/transmute-app/transmute/blob/main/docker-compose.yml)
+[![License](https://img.shields.io/badge/license-MIT-green?logo=git&logoColor=white)](https://github.com/Kastilio/transmute/blob/main/LICENSE)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/Kastilio/transmute/blob/main/docker-compose.yml)
 
-![Docker Image Size](https://img.shields.io/docker/image-size/neonvariant/transmute?logo=docker&logoColor=white&color=gray&cacheSeconds=14400)
-![GitHub repo size](https://img.shields.io/github/repo-size/transmute-app/transmute?logo=github&logoColor=white&color=gray&cacheSeconds=14400)
+![GitHub repo size](https://img.shields.io/github/repo-size/Kastilio/transmute?logo=github&logoColor=white&color=gray&cacheSeconds=14400)
 
-[![Run on PikaPods](https://www.pikapods.com/static/run-button.svg)](https://www.pikapods.com/pods?run=transmute)
+**Transmute** — бесплатный инструмент с открытым исходным кодом для конвертации и сжатия файлов с автономным размещением (self-hosted), созданный для приватности и автоматизации. Конвертируйте изображения, видео, аудио, документы, таблицы, субтитры и шрифты полностью локально или сжимайте поддерживаемые файлы, не передавая ничего третьим лицам. Развёртывается за считанные секунды с помощью Docker, без ограничений на размер файлов, без водяных знаков и без внешнего доступа к вашим файлам.
 
-**Transmute** is a free, open-source, self-hosted file conversion and compression tool built for privacy and automation. Convert images, video, audio, documents, spreadsheets, subtitles, and fonts entirely locally, or compress supported files to make them smaller without sending anything to a third party. Deploy in seconds with Docker, with no file size limits, no watermarks, and no external access to your files.
-
-Full documentation on [our website](https://transmute.sh/docs/)!
-
-## Screenshots
-| Workspace | Uploaded Files | Previously Converted | Settings |
+## Скриншоты
+| Рабочая область | Загруженные файлы | Ранее конвертированные | Настройки |
 | --- | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
+| <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
 
-Want to support us or follow along? Give us a star or jump in and contribute!
+Хотите поддержать проект или следить за ним? Поставьте звёздочку или участвуйте в развитии!
 
-## Demo
-Want to see a video demo? Check out our [YouTube](https://www.youtube.com/watch?v=wCa7I_UfpUs).
+## Возможности
 
-## Features
-
-- **Privacy first**: Files are processed on your own server and never sent to third parties
-- **[OIDC / SSO](https://transmute.sh/docs/oidc/)** works with providers such as Authentik.
-- **Large files** can be uploaded without an application size limit. Processing depends on available memory and disk space.
-- **100+ formats supported**: Images, video, audio, documents, spreadsheets, subtitles, and fonts
-- **Built-in authentication**: User accounts, role-based access, and API key support out of the box
-- **Docker ready**: Deploy with a single command, no complex setup required
-- **REST API**: Automate and integrate file conversions via the built-in OpenAPI-documented API
-- **Multiple themes**: Eight built-in themes with optional automatic light and dark mode switching
+- **Приватность прежде всего**: файлы обрабатываются на вашем собственном сервере и никогда не передаются третьим лицам
+- **OIDC / SSO** работает с такими провайдерами, как Authentik.
+- **Большие файлы** загружаются без ограничений на размер со стороны приложения. Обработка зависит от доступной памяти и места на диске.
+- **Поддержка 100+ форматов**: изображения, видео, аудио, документы, таблицы, субтитры и шрифты
+- **Встроенная аутентификация**: учётные записи пользователей, ролевой доступ и поддержка API-ключей из коробки
+- **Готовность к Docker**: развёртывание одной командой, сложная настройка не требуется
+- **REST API**: автоматизируйте и встраивайте конвертацию файлов через встроенный API с документацией OpenAPI
+- **Несколько тем**: восемь встроенных тем с опциональным автоматическим переключением светлого и тёмного режимов
 
 > [!WARNING]
-> **Think carefully before exposing Transmute to the public internet / WAN.**
-> Transmute includes built-in authentication and per-user data isolation, but is designed for trusted networks. If you expose it beyond your LAN, place it behind a reverse proxy with TLS and rate limiting. The maintainers are not responsible for security issues arising from your deployment configuration.
+> **Внимательно подумайте, прежде чем выставлять Transmute в открытый интернет / WAN.**
+> Transmute включает встроенную аутентификацию и изоляцию данных по пользователям, но рассчитан на доверенные сети. Если вы выводите его за пределы ЛВС, поместите его за обратным прокси-сервером с TLS и ограничением частоты запросов. Мейнтейнеры не несут ответственности за проблемы безопасности, возникающие из-за вашей конфигурации развёртывания.
 
-## Quickstart
+## Быстрый старт
 ```bash
-wget "https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/docker-compose.yml" && docker compose up -d
+wget "https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/docker-compose.yml" && docker compose up -d
 ```
-Then visit [localhost:3313](http://localhost:3313)
+Затем откройте [localhost:3313](http://localhost:3313)
 
-Full "Getting Started" guide: https://transmute.sh/docs/getting-started/
-
-## What Does Transmute Replace?
-*For the record, I love all of these services and use them all frequently. Transmute is not up to par with any of them yet. But it will be!*
-| Service | No Size Limits | Private | Free API |
+## Что заменяет Transmute?
+*Замечу: я люблю все эти сервисы и часто ими пользуюсь. Transmute пока не дотягивает ни до одного из них. Но он дотянется!*
+| Сервис | Без ограничений размера | Приватный | Бесплатный API |
 | ------- | -------------- | ------- | -------- |
 | [CloudConvert.com](https://cloudconvert.com/) | ❌ | ❌ | ❌ |
 | [FreeConvert.com](https://www.freeconvert.com/) | ❌ | ❌ | ❌ |
 | [Convertio.co](https://convertio.co/) | ❌ | ❌ | ❌ |
 | [Vert.sh](https://vert.sh/) | ✅ | ✅ | ❌ |
 | [ConvertX](https://github.com/C4illin/ConvertX) | ✅ | ✅ | ❌ |
-| [Transmute](https://transmute.sh) | ✅ | ✅ | ✅ |
+| **Transmute** | ✅ | ✅ | ✅ |
 
-## Supported Formats
+## Поддерживаемые форматы
 
-See [all supported formats and conversion pairs](https://transmute.sh/conversions).
+Полный список поддерживаемых форматов и пар конвертаций доступен в документации API приложения (см. раздел «Документация API» ниже).
 
-## Themes
+## Темы
 
-| Dark Theme       | Screenshot | Light Theme      | Screenshot |
+| Тёмная тема      | Скриншот | Светлая тема     | Скриншот |
 | ---------------- | ---------- | ---------------- | ---------- |
-| Rubedo (Default) | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/albedo.png" width=100%> |
-| Citrinitas       | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/aurora.png" width=100%> |
-| Viriditas        | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/caelum.png" width=100%> |
-| Nigredo          | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="https://raw.githubusercontent.com/transmute-app/transmute/refs/heads/main/assets/screenshots/argentum.png" width=100%> |
+| Rubedo (по умолчанию) | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/albedo.png" width=100%> |
+| Citrinitas       | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/aurora.png" width=100%> |
+| Viriditas        | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/caelum.png" width=100%> |
+| Nigredo          | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/argentum.png" width=100%> |
 
-## API Documentation
-When the app is running the API docs are available at http://TRANSMUTE_IP:3313/api/docs
+## Документация API
+Когда приложение запущено, документация API доступна по адресу http://TRANSMUTE_IP:3313/api/docs
 
-## Contributing
+## Участие в развитии
 
-Transmute is human-led and maintainer-reviewed. See the [contributing guide](https://github.com/transmute-app/transmute?tab=contributing-ov-file) for how to get involved.
+Transmute развивается людьми, а изменения ревьюит мейнтейнер. Смотрите [руководство по участию](https://github.com/Kastilio/transmute?tab=contributing-ov-file), чтобы узнать, как присоединиться.
 
-### Our Awesome Contributors
+### Наши awesome-контрибьюторы
 
-<a href="https://github.com/transmute-app/transmute/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=transmute-app/transmute" alt="Image with all contributors"/>
+<a href="https://github.com/Kastilio/transmute/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Kastilio/transmute" alt="Изображение со всеми контрибьюторами"/>
 </a>
-
-## Star History
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/image?repos=transmute-app/transmute&type=Date&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/image?repos=transmute-app/transmute&type=Date" />
-  <img alt="Star History Chart" src="https://api.star-history.com/image?repos=transmute-app/transmute&type=Date" />
-</picture>

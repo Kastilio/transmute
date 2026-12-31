@@ -1,7 +1,9 @@
-# MVPs
-These MPVs go back to the very beginning of the application and serve as a reminder of how far we have come.
+**Язык:** Русский | [English](README.en.md)
 
-- First file upload from the UI: [mvp-1.mp4](mvp-1.mp4)
-- First full flow (upload -> convert -> download): [mvp-2.mp4](mvp-2.mp4)
-- Multi-file select, history and upload management: [mvp-3.mp4](mvp-3.mp4)
-- Fully fleshed application, user management, API keys, and more: [mvp-4.mp4](mvp-4.mp4)
+# MVPs
+Эти MPV уходят корнями в самое начало приложения и служат напоминанием о том, как далеко мы зашли.
+
+- Первая загрузка файла из UI: [mvp-1.mp4](mvp-1.mp4)
+- Первый полный сценарий (загрузка -> конвертация -> скачивание): [mvp-2.mp4](mvp-2.mp4)
+- Выбор нескольких файлов, история и управление загрузками: [mvp-3.mp4](mvp-3.mp4)
+- Полноценно проработанное приложение, управление пользователями, API-ключи и многое другое: [mvp-4.mp4](mvp-4.mp4)

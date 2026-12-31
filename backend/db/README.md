@@ -1,41 +1,43 @@
+**Язык:** Русский | [English](README.en.md)
+
 # DB
 
-This package contains the SQLite access layer for backend persistence.
+Этот пакет содержит слой доступа к SQLite для сохранения данных бэкендом.
 
-## Purpose
+## Назначение
 
-- Encapsulate SQL table creation and metadata queries behind small Python classes.
-- Separate persistence concerns from API handlers and converter logic.
-- Provide one class per logical table or storage concern.
+- Инкапсулировать создание SQL-таблиц и запросы метаданных за небольшими классами Python.
+- Отделять задачи сохранения данных от обработчиков API и логики конвертеров.
+- Предоставлять по одному классу на логическую таблицу или область хранения.
 
-## Contents
+## Состав
 
-- `file_db.py`: metadata storage for uploaded files.
-- `conversion_db.py`: metadata storage for converted outputs.
-- `conversion_relations_db.py`: relationships between source and converted files.
-- `settings_db.py`: persisted application settings.
-- `default_formats_db.py`: user or app defaults for preferred formats.
-- `user_db.py`: users and roles.
-- `api_key_db.py`: API key storage and lookup.
-- `__init__.py`: package exports for the DB layer.
+- `file_db.py`: хранение метаданных загруженных файлов.
+- `conversion_db.py`: хранение метаданных конвертированных результатов.
+- `conversion_relations_db.py`: связи между исходными и конвертированными файлами.
+- `settings_db.py`: сохраняемые настройки приложения.
+- `default_formats_db.py`: пользовательские или приложенческие настройки предпочитаемых форматов по умолчанию.
+- `user_db.py`: пользователи и роли.
+- `api_key_db.py`: хранение и поиск API-ключей.
+- `__init__.py`: экспорты пакета для слоя БД.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Keep SQL statements inside the relevant DB class instead of scattering queries across the codebase.
-- Validate identifiers before interpolating table names. This package already relies on validated names and parameterized values.
-- Add schema migration support where needed rather than assuming a clean database.
-- Keep the public methods small and task-oriented so they are easy to reuse from dependencies and services.
+- Держите SQL-выражения внутри соответствующего класса БД, а не распыляйте запросы по кодовой базе.
+- Проверяйте идентификаторы перед подстановкой имён таблиц. Этот пакет уже опирается на проверенные имена и параметризованные значения.
+- Добавляйте поддержку миграций схемы при необходимости, а не предполагайте чистую базу данных.
+- Делайте публичные методы небольшими и ориентированными на задачу, чтобы их было легко переиспользовать из зависимостей и сервисов.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Use parameterized queries for values.
-- When adding a column, update table creation and migration behavior together.
-- Preserve thread-safety expectations. Existing classes use thread-local SQLite connections.
-- Keep return types predictable: dictionaries for row data, `None` for missing records, and explicit method names for side effects.
+- Используйте параметризованные запросы для значений.
+- При добавлении столбца обновляйте создание таблицы и логику миграций вместе.
+- Сохраняйте ожидания потокобезопасности. Существующие классы используют SQLite-соединения в thread-local хранилище.
+- Делайте типы возвращаемых значений предсказуемыми: словари для данных строк, `None` для отсутствующих записей и явные имена методов для побочных эффектов.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update a method on the relevant DB class.
-2. Update schema creation and migration logic if the stored shape changes.
-3. Expose the class through `__init__.py` if it is new.
-4. Reuse the class through API dependencies or background task code rather than opening raw SQLite connections elsewhere.
+1. Добавьте или обновите метод в соответствующем классе БД.
+2. Обновите логику создания схемы и миграций, если меняется хранимая структура.
+3. Если класс новый — экспортируйте его через `__init__.py`.
+4. Переиспользуйте класс через зависимости API или код фоновых задач, а не открывайте «сырые» SQLite-соединения в других местах.

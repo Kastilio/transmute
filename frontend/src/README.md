@@ -1,40 +1,42 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Source
 
-This folder contains the React application source for the frontend.
+В этой папке находятся исходники React-приложения frontend.
 
-## Purpose
+## Назначение
 
-- Define the application shell, routing, global styling, state providers, pages, and shared UI.
-- Keep the frontend organized by responsibility: app bootstrap, contexts, components, pages, and utilities.
+- Определяют оболочку приложения, маршрутизацию, глобальные стили, провайдеры состояния, страницы и общий UI.
+- Держат frontend организованным по зонам ответственности: инициализация приложения, контексты, компоненты, страницы и утилиты.
 
-## Contents
+## Содержимое
 
-- `main.tsx`: Vite entrypoint that mounts the React app.
-- `App.tsx`: app shell, route guards, route definitions, and shared layout wiring.
-- `AuthContext.ts` and `AuthProvider.tsx`: authentication state and bootstrap-aware session handling.
-- `ThemeContext.tsx`: theme and UI preference state shared across the app.
-- `index.css`: global styles and theme tokens.
-- `components/`: shared presentational and reusable UI building blocks.
-- `pages/`: route-level screens.
-- `utils/`: API and browser helper utilities.
+- `main.tsx`: точка входа Vite, монтирующая React-приложение.
+- `App.tsx`: оболочка приложения, защита маршрутов, определения маршрутов и связка общего макета.
+- `AuthContext.ts` и `AuthProvider.tsx`: состояние аутентификации и обработка сессии с учётом инициализации.
+- `ThemeContext.tsx`: состояние темы и пользовательских настроек UI, общее для всего приложения.
+- `index.css`: глобальные стили и токены темы.
+- `components/`: общие презентационные и переиспользуемые элементы UI.
+- `pages/`: экраны уровня маршрутов.
+- `utils/`: вспомогательные утилиты для работы с API и браузером.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Keep route-level state and workflows in `pages/`.
-- Keep reusable UI pieces in `components/`.
-- Keep cross-cutting app state in context providers only when it is needed broadly.
-- Keep request helpers and storage helpers in `utils/` instead of duplicating fetch logic inside pages.
+- Состояние и сценарии уровня маршрутов держите в `pages/`.
+- Переиспользуемые части UI держите в `components/`.
+- Размещайте сквозное состояние приложения в контекст-провайдерах только когда оно нужно во многих местах.
+- Хелперы запросов и работы с хранилищем держите в `utils/`, а не дублируйте fetch-логику внутри страниц.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Preserve the current separation between app shell code in `App.tsx` and feature code in pages/components.
-- Avoid pushing unrelated business logic into contexts; use them for shared state, not as a catch-all service layer.
-- Reuse the API helpers in `utils/api.ts` so auth and error handling stay consistent.
-- Keep new code aligned with the existing React + TypeScript + Tailwind patterns already used in this app.
+- Сохраняйте существующее разделение между кодом оболочки в `App.tsx` и кодом функциональности в страницах/компонентах.
+- Не складывайте в контексты постороннюю бизнес-логику; используйте их для общего состояния, а не как сервисный слой «всего в одном».
+- Переиспользуйте хелперы API из `utils/api.ts`, чтобы обработка аутентификации и ошибок оставалась единой.
+- Держите новый код в рамках существующих в этом приложении шаблонов React + TypeScript + Tailwind.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add route-level behavior in a page.
-2. Extract repeated UI into a shared component.
-3. Reuse or extend a utility helper if multiple screens need the same API or browser behavior.
-4. Update the app shell or providers only when the change affects global routing or state.
+1. Добавьте логику уровня маршрута в странице.
+2. Вынесите повторяющийся UI в общий компонент.
+3. Переиспользуйте или расширьте хелпер утилиты, если несколько экранам нужно одно и то же поведение API или браузера.
+4. Обновляйте оболочку приложения или провайдеры только тогда, когда изменение затрагивает глобальную маршрутизацию или состояние.

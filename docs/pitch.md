@@ -1,20 +1,22 @@
 ---
 title: Pitch
-descritpion: Short pitch explaining the what, why, and how of Transmute
+descritpion: Краткий питч о том, что такое Transmute, зачем он нужен и как работает
 created: March 12th, 2026
 ---
 
-# What is Transmute?
-Transmute is a free, open-source, self-hosted file converter built for privacy and flexibility. Convert images, video, audio, documents, spreadsheets, subtitles, fonts, and more entirely on your own infrastructure, with no file size limits and no third-party access to your files.
+**Язык:** Русский | [English](pitch.en.md)
 
-With a built-in REST API for automated and programmatic access, Transmute fits neatly into existing workflows and systems like the arr-stack, n8n, and Node-RED.
+# Что такое Transmute?
+Transmute — бесплатный конвертер файлов с открытым исходным кодом и автономным размещением (self-hosted), созданный для приватности и гибкости. Конвертируйте изображения, видео, аудио, документы, таблицы, субтитры, шрифты и многое другое полностью на собственной инфраструктуре, без ограничений на размер файлов и без доступа третьих лиц к вашим файлам.
 
-# Why Transmute?
-There are plenty of cloud-based file converters out there like CloudConvert, FreeConvert, and Convertio. They’re widely used, but they’re still black boxes: closed-source platforms that give you little control over your files or data. Most also impose file size limits, and none offer a truly free API.
+Благодаря встроенному REST API для автоматического и программного доступа Transmute органично встраивается в существующие процессы и системы вроде arr-stack, n8n и Node-RED.
 
-Self-hosted tools exist too, with ConvertX and Vert.sh being two of the better-known options. They’re incredible projects, but they still tend to feel dated, with clunky interfaces that make polished cloud tools hard not to miss. They also lack the API support needed for programmatic conversions.
+# Почему Transmute?
+В мире полно облачных конвертеров файлов — CloudConvert, FreeConvert, Convertio. Ими широко пользуются, но остаются «чёрными ящиками»: закрытые платформы, которые дают мало контроля над вашими файлами и данными. Большинство из них ограничивает размер файлов, и ни один не предлагает по-настоящему бесплатного API.
 
-# How Does Transmute Work?
-Transmute is built on a FastAPI (Python) backend, giving it a familiar foundation for local file conversion, a snappy web UI, and programmatic API access. Upload a file and Transmute immediately shows the conversions available for that format, with per-user default actions available for common cases, like converting PNG to JPEG unless you choose otherwise.
+Self-hosted-инструменты тоже существуют: ConvertX и Vert.sh — два наиболее известных варианта. Это превосходные проекты, но они всё ещё выглядят устаревшими, с неудобными интерфейсами, из-за которых трудно не вспомнить отполированные облачные сервисы. Им также не хватает поддержки API, необходимой для программной конвертации.
 
-Its modular converter architecture keeps new format support easy to extend by building on trusted open-source tools like FFmpeg, PyPandoc, Pillow, and more.
+# Как устроен Transmute?
+Transmute построен на бэкенде FastAPI (Python), что даёт ему привычную основу для локальной конвертации файлов, быстрый веб-интерфейс и программный доступ к API. Загрузите файл — и Transmute сразу покажет доступные конвертации для этого формата, а для типовых случаев (например, конвертация PNG в JPEG, если вы не выберите иное) доступны действия по умолчанию для каждого пользователя.
+
+Модульная архитектура конвертеров облегчает добавление поддержки новых форматов за счёт построения на проверенных инструментах с открытым исходным кодом: FFmpeg, PyPandoc, Pillow и других.

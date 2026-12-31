@@ -1,201 +1,202 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Converters
 
-This package contains the concrete file conversion implementations used by Transmute.
+Этот пакет содержит конкретные реализации конвертации файлов, используемые Transmute.
 
-## Purpose
+## Назначение
 
-- Define converter classes for each supported toolchain or format family.
-- Normalize conversion behavior behind a common interface.
-- Expose converter classes for automatic discovery by the registry.
+- Определять классы конвертеров для каждой поддерживаемой инструментальной цепочки или семейства форматов.
+- Нормализовать поведение конвертации за общим интерфейсом.
+- Предоставлять классы конвертеров для автоматического обнаружения реестром.
 
-## Contents
+## Состав
 
-- `converter_interface.py`: base contract for all converter implementations.
-- `*_convert.py`: concrete converters backed by tools such as FFmpeg, Pillow, Pandas, LibreOffice, PyMuPDF, and others.
-- `__init__.py`: re-exports converter classes so the registry can inspect the package and auto-register supported converters.
+- `converter_interface.py`: базовый контракт для всех реализаций конвертеров.
+- `*_convert.py`: конкретные конвертеры на основе таких инструментов, как FFmpeg, Pillow, Pandas, LibreOffice, PyMuPDF и других.
+- `__init__.py`: реэкспортирует классы конвертеров, чтобы реестр мог проверить пакет и автоматически зарегистрировать поддерживаемые конвертеры.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Implement new converters as subclasses of `ConverterInterface`.
-- Define `supported_input_formats` and `supported_output_formats` on each converter class.
-- Override `can_register()` when a converter depends on a non-Python binary or optional runtime dependency.
-- Keep conversion logic inside the converter class rather than branching on tool type elsewhere in the app.
+- Реализуйте новые конвертеры как подклассы `ConverterInterface`.
+- Определяйте `supported_input_formats` и `supported_output_formats` для каждого класса конвертера.
+- Переопределяйте `can_register()`, если конвертер зависит от не-Python бинарного файла или необязательной зависимости времени выполнения.
+- Размещайте логику конвертации внутри класса конвертера, а не ветвьте по типу инструмента в других местах приложения.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Make the converter responsible for filesystem output creation under the provided output directory.
-- Normalize formats using the interface's existing alias handling instead of duplicating extension mapping logic.
-- Return a list of produced output paths from `convert()`, even when the converter usually emits one file.
-- Avoid importing the registry from converter modules to prevent circular dependencies.
-- If a converter has unusual limitations, encode them in `can_convert()` or `get_formats_compatible_with()`.
+- Возлагайте на конвертер ответственность за создание выходных файлов в файловой системе в переданной выходной директории.
+- Нормализуйте форматы, используя существующую обработку алиасов из интерфейса, а не дублируя логику сопоставления расширений.
+- Возвращайте из `convert()` список созданных выходных путей, даже если конвертер обычно выдаёт один файл.
+- Не импортируйте реестр из модулей конвертеров, чтобы избежать циклических зависимостей.
+- Если у конвертера есть необычные ограничения, кодируйте их в `can_convert()` или `get_formats_compatible_with()`.
 
-## 3D models
+## 3D-модели
 
-`AssimpConverter` converts between DirectX (`.x`), FBX, COLLADA (`.dae`), 3DS
-and glTF 2.0. It also converts these formats to and from OBJ, STL, PLY and GLB,
-and accepts OFF and 3MF as inputs. `TrimeshConverter` continues to handle
-conversions between the existing mesh formats.
+`AssimpConverter` выполняет конвертацию между DirectX (`.x`), FBX, COLLADA (`.dae`), 3DS
+и glTF 2.0. Он также конвертирует эти форматы в OBJ, STL, PLY и GLB и обратно
+и принимает OFF и 3MF на вход. `TrimeshConverter` по-прежнему обрабатывает
+конвертацию между существующими форматами сеток.
 
-Upload a single model with its geometry embedded. For glTF, use a data URI
-for the buffer or upload a GLB. The converter embeds the buffer in glTF
-downloads. Separate texture files are not bundled.
+Загружайте одну модель со встроенной геометрией. Для glTF используйте data URI
+для буфера или загружайте GLB. Конвертер встраивает буфер в загружаемые glTF-файлы.
+Отдельные файлы текстур не объединяются.
 
-DirectX to FBX conversion produces binary FBX. Check the model's position
-and animation playback in the target application. Assimp can drop offsets
-from the root node, shorten animation clips or fail to export some rigs.
+Конвертация из DirectX в FBX даёт бинарный FBX. Проверьте положение модели
+и воспроизведение анимации в целевом приложении. Assimp может терять смещения
+от корневого узла, укорачивать анимационные клипы или не экспортировать некоторые ригги.
 
-The Docker image includes Assimp. For local development, install
-`assimp-utils` on Debian or run `brew install assimp` on macOS. The converter
-requires `setpriv` with Landlock support on Linux or `sandbox-exec` on macOS.
+Docker-образ включает Assimp. Для локальной разработки установите
+`assimp-utils` в Debian или выполните `brew install assimp` в macOS. Конвертеру
+требуется `setpriv` с поддержкой Landlock в Linux или `sandbox-exec` в macOS.
 
-Run `python3 -m pytest backend/tests/converters/test_all_conversions.py -k AssimpConverter`
-with Assimp installed to exercise the sample files.
+Выполните `python3 -m pytest backend/tests/converters/test_all_conversions.py -k AssimpConverter`
+с установленным Assimp, чтобы проверить образцы файлов.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Create a new `*_convert.py` module with a `ConverterInterface` subclass.
-2. Add the class to `__init__.py` so registry auto-discovery can see it.
-3. Implement `can_convert()` and `convert()`.
-4. Implement `can_register()` if external binaries or optional libraries are required.
-5. Add tests for the new format mapping or conversion behavior where feasible.
+1. Создайте новый модуль `*_convert.py` с подклассом `ConverterInterface`.
+2. Добавьте класс в `__init__.py`, чтобы автоматическое обнаружение реестра могло его увидеть.
+3. Реализуйте `can_convert()` и `convert()`.
+4. Реализуйте `can_register()`, если требуются внешние бинарные файлы или необязательные библиотеки.
+5. По возможности добавьте тесты для нового сопоставления форматов или поведения конвертации.
 
-## Spreadsheets to PDF
+## Электронные таблицы в PDF
 
-`SpreadsheetPDFConverter` uses LibreOffice Calc to print XLSX, XLS, ODS, CSV
-and TSV files. Pandas continues to handle data exports. CSV and TSV use
-explicit comma and tab separators, UTF-8 and double quotes. Calc imports
-every field as text to preserve leading zeros and leave formulas unevaluated.
+`SpreadsheetPDFConverter` использует LibreOffice Calc для печати файлов XLSX, XLS, ODS, CSV
+и TSV. Pandas по-прежнему обрабатывает экспорт данных. CSV и TSV используют
+явные разделители — запятую и табуляцию, UTF-8 и двойные кавычки. Calc импортирует
+каждое поле как текст, чтобы сохранить ведущие нули и оставить формулы невычисленными.
 
-Calc writes a temporary flat OpenDocument spreadsheet so the converter can
-adjust print styles without changing the uploaded file. By default, sheets
-fit one A3 landscape page across and as many pages down as needed. Explicit
-workbook scaling takes precedence. Normal printing respects hidden sheets
-and print ranges. Extremely wide tables may still need zooming.
+Calc записывает временную плоскую электронную таблицу OpenDocument, чтобы конвертер мог
+настраивать стили печати, не изменяя загруженный файл. По умолчанию листы
+умещаются на одну страницу A3 в альбомной ориентации по ширине и на столько страниц
+в высоту, сколько требуется. Явное масштабирование книги имеет приоритет. Обычная печать учитывает скрытые листы
+и области печати. Для исключительно широких таблиц, возможно, всё равно потребуется масштабирование.
 
-The Docker image includes Calc. Run
-`python3 -m pytest backend/tests/converters/test_spreadsheet_pdf.py`
-to check PDF contents and pagination.
+Docker-образ включает Calc. Выполните
+`python3 -m pytest backend/tests/converters/test_spreadsheet_pdf.py`,
+чтобы проверить содержимое PDF и разбивку на страницы.
 
-## CSV and TSV to document tables
+## CSV и TSV в табличные документы
 
-`PandocTableConverter` uses Pandoc's CSV and TSV readers for Markdown, DOCX,
-ODT, EPUB, RST and TeX. The first row supplies the column headings. Keeping
-these targets on a separate converter leaves HTML and other data exports
-with Pandas and PDF with Calc.
+`PandocTableConverter` использует CSV- и TSV-ридеры Pandoc для Markdown, DOCX,
+ODT, EPUB, RST и TeX. Первая строка задаёт заголовки столбцов. Выделение
+этих целей в отдельный конвертер оставляет HTML и прочие экспорты данных Pandas и PDF за Calc.
 
-Pandoc splits TSV fields at literal tabs and newlines even inside quotes.
-For quoted TSV, the converter streams the records into a temporary CSV so
-each field stays in one cell. Pandoc can render tabs inside cells as spaces.
-Markdown uses pipe tables for simple rows and embedded HTML for multiline
-cells.
+Pandoc разбивает поля TSV по буквальным табуляциям и переводу строки даже внутри кавычек.
+Для TSV в кавычках конвертер потоково передаёт записи в временный CSV, чтобы
+каждое поле осталось в одной ячейке. Pandoc может отображать табуляции внутри ячеек как пробелы.
+Markdown использует табличные решётки для простых строк и встроенный HTML для многострочных
+ячеек.
 
-Run `python3 -m pytest backend/tests/converters/test_pandoc_tables.py`
-to check routing and table contents.
+Выполните `python3 -m pytest backend/tests/converters/test_pandoc_tables.py`,
+чтобы проверить маршрутизацию и содержимое таблиц.
 
-## Raster images to SVG
+## Растровые изображения в SVG
 
-`RasterToSVGConverter` traces PNG, JPEG, WebP, BMP, TIFF and GIF into standalone
-SVG paths with VTracer. It uses the first animation frame or TIFF page, honors
-EXIF orientation and keeps the original canvas dimensions. Transparent regions
-become cutouts. Partial opacity uses a separate vector mask.
+`RasterToSVGConverter` трассирует PNG, JPEG, WebP, BMP, TIFF и GIF в автономные
+SVG-пути с помощью VTracer. Он использует первый кадр анимации или страницу TIFF, учитывает
+ориентацию EXIF и сохраняет исходные размеры холста. Прозрачные области
+становятся вырезами. Частичная прозрачность использует отдельную векторную маску.
 
-Tracing works best on logos and illustrations. To keep complex photos manageable,
-the converter samples up to 1,024 pixels on the longest edge and uses up to
-64 colors. It rejects fully transparent images and traces over 5,000 paths.
-These limits are independent of the Telegram sticker settings.
+Трассировка лучше всего работает на логотипах и иллюстрациях. Чтобы сложные фотографии оставались
+обработанными, конвертер сэмплирует до 1 024 пикселей по длинной стороне и использует до
+64 цветов. Он отклоняет полностью прозрачные изображения и трассировки более чем на 5 000 путей.
+Эти ограничения не зависят от настроек стикеров Telegram.
 
-## Experimental Telegram sticker exports
+## Экспериментальный экспорт стикеров Telegram
 
-Choose `tgs` or `telegram-webm` for simple static SVG, PNG, GIF, WebP, MP4 or WebM.
-Clips longer than three seconds are rejected. Static inputs hold for one second.
-TGS converts SVG directly and traces raster drawings on a 512 × 512, 60 fps timeline.
-Detailed clips may lose colors, shapes or frames to meet the 64 KiB compressed limit.
-The exporter rejects substantial partial transparency and unsupported SVG effects.
-Local validation does not guarantee acceptance by Telegram.
+Выберите `tgs` или `telegram-webm` для простых статических SVG, PNG, GIF, WebP, MP4 или WebM.
+Клипы длительностью более трёх секунд отклоняются. Статические входные данные удерживаются одну секунду.
+TGS конвертирует SVG напрямую и трассирует растровые рисунки на таймлайне 512 × 512, 60 fps.
+Детализированные клипы могут потерять цвета, формы или кадры, чтобы уложиться в 64 KiB после сжатия.
+Экспортёр отклоняет заметную частичную прозрачность и неподдерживаемые SVG-эффекты.
+Локальная проверка не гарантирует принятие Telegram.
 
-For eligible TGS failures, the job response includes `fallback_format` so the user
-can select `telegram-webm` and submit a new job with the original file. This preset
-writes a silent VP9 `.webm` at up to 30 fps and 256 KiB. Ordinary `webm` conversion
-and existing TGS input conversions remain independent.
+Для подходящих сбоев TGS ответ задачи включает `fallback_format`, чтобы пользователь
+мог выбрать `telegram-webm` и отправить новую задачу с исходным файлом. Этот пресет
+записывает «тихий» VP9 `.webm` со скоростью до 30 fps и размером до 256 KiB. Обычная конвертация
+в `webm` и существующие конвертации из TGS остаются независимыми.
 
-## Comics to reader formats
+## Комиксы в форматы читалок
 
-`CalibreComicConverter` converts CBR, CBZ and CB7 to EPUB, AZW3, MOBI and
-KEPUB. Calibre orders pages by filename. Number the cover first, followed
-by the story pages. The converter uses `ebook-meta` for the cover and
-disables comic image processing to keep color and landscape spreads.
-Kindle writers can still recompress images. A single-page Kindle book
-uses that page for both the cover and the body.
+`CalibreComicConverter` конвертирует CBR, CBZ и CB7 в EPUB, AZW3, MOBI и
+KEPUB. Calibre упорядочивает страницы по имени файла. Нумеруйте обложку первой,
+затем страницы истории. Конвертер использует `ebook-meta` для обложки и
+отключает обработку комикс-изображений, чтобы сохранить цвета и развороты в ландшафтной ориентации.
+Форматы Kindle всё равно могут пережимать изображения. Одностраничная книга Kindle
+использует эту страницу и для обложки, и для тела книги.
 
-Calibre selects its writer by the final extension. Transmute generates
-Kobo markup with the KEPUB writer and returns a `.kepub.epub` download.
-Run `python3 -m pytest backend/tests/converters/test_reader_formats.py`
-with the Docker image's Calibre installation to check the book contents.
+Calibre выбирает свой формат вывода по финальному расширению. Transmute генерирует
+разметку Kobo с помощью writer-а KEPUB и возвращает загрузку `.kepub.epub`.
+Выполните `python3 -m pytest backend/tests/converters/test_reader_formats.py`
+с установкой Calibre из Docker-образа, чтобы проверить содержимое книги.
 
-## Documents to reader formats
+## Документы в форматы читалок
 
-`CalibreDocumentConverter` exports DOCX, ODT, RTF, HTML and TXT to AZW3,
-MOBI and KEPUB. Pandoc continues to handle DOCX to EPUB. The converter
-reads TXT as plain text and treats HTML as a single document. Embed images
-in the file because neighboring uploads and linked HTML pages are excluded.
-Calibre uses the document's metadata when available and can reflow text,
-tables and images for the reader.
+`CalibreDocumentConverter` экспортирует DOCX, ODT, RTF, HTML и TXT в AZW3,
+MOBI и KEPUB. Pandoc по-прежнему обрабатывает DOCX в EPUB. Конвертер
+читает TXT как простой текст и рассматривает HTML как единый документ. Встраивайте
+изображения в файл, поскольку соседние загрузки и связанные HTML-страницы исключены.
+Calibre использует метаданные документа, когда они доступны, и может перекомпоновывать текст,
+таблицы и изображения для читалки.
 
-## Kindle books to editable documents
+## Книги Kindle в редактируемые документы
 
-`KindleDocumentConverter` uses Calibre to export unprotected MOBI and AZW3
-books to DOCX or UTF-8 TXT. Choose DOCX for formatting and embedded images.
-The DOCX export trims empty paragraphs at chapter boundaries and repairs
-contents links where line breaks joined words. Plain text keeps indentation
-and limits paragraph gaps to one blank line. Readers need fonts for the
-scripts in the book. DRM-protected books are unsupported.
+`KindleDocumentConverter` использует Calibre для экспорта незащищённых книг MOBI и AZW3
+в DOCX или UTF-8 TXT. Выбирайте DOCX для форматирования и встроенных изображений.
+Экспорт в DOCX подрезает пустые абзацы на границах глав и исправляет
+ссылки содержания, где разрывы строк склеили слова. Простой текст сохраняет отступы
+и ограничивает пробелы между абзацами одной пустой строкой. Читалкам нужны шрифты для
+ письменностей, используемых в книге. Книги с DRM не поддерживаются.
 
-## Legacy Word documents
+## Старые документы Word
 
-`LegacyWordConverter` uses LibreOffice Writer's Word 97–2003 import filter
-for binary DOC files. Choose DOCX or ODT for editing, PDF for pagination,
-or TXT for plain text. Renaming another file to `.doc` does not convert it
-to Word format. Run `python3 -m pytest backend/tests/converters/test_legacy_word.py`
-to check tables, page breaks and Unicode.
+`LegacyWordConverter` использует фильтр импорта Word 97–2003 из LibreOffice Writer
+для бинарных файлов DOC. Выбирайте DOCX или ODT для редактирования, PDF для разбивки на страницы,
+или TXT для простого текста. Переименование другого файла в `.doc` не конвертирует его
+в формат Word. Выполните `python3 -m pytest backend/tests/converters/test_legacy_word.py`,
+чтобы проверить таблицы, разрывы страниц и Unicode.
 
-## Ogg audio
+## Аудио Ogg
 
-For `.ogg` uploads, `OggAudioInputConverter` uses ffprobe to confirm an Ogg
-container with audio and no video. Embedded cover art is allowed. Choose MP3,
-WAV, FLAC, M4A or Opus. For Ogg video, use the existing `.ogv` route.
+Для загрузок `.ogg` `OggAudioInputConverter` использует ffprobe, чтобы подтвердить контейнер Ogg
+с аудио и без видео. Встроенная обложка разрешена. Выберите MP3,
+WAV, FLAC, M4A или Opus. Для видео Ogg используйте существующий маршрут `.ogv`.
 
-`OggAudioOutputConverter` encodes MP3, WAV and FLAC as Vorbis audio in an
-`.ogg` file. It requires FFmpeg with libvorbis. The existing `.oga` and
-`.ogv` conversions remain separate.
+`OggAudioOutputConverter` кодирует MP3, WAV и FLAC в аудио Vorbis в
+файле `.ogg`. Ему требуется FFmpeg с libvorbis. Существующие конвертации
+`.oga` и `.ogv` остаются отдельными.
 
-Run `python3 -m pytest backend/tests/converters/test_ogg_audio.py` to check
-the format choices, stream detection, codecs and duration.
+Выполните `python3 -m pytest backend/tests/converters/test_ogg_audio.py`, чтобы проверить
+выбор форматов, определение потоков, кодеки и длительность.
 
-## Additional audio inputs
+## Дополнительные аудиоформаты на вход
 
-`AdditionalAudioInputConverter` accepts AMR, APE, AU, CAF, DSF, DTS,
-E-AC-3 (`.eac3`), TTA and WavPack (`.wv`). It uses ffprobe to check that the
-container matches the extension and FFmpeg can decode the first audio stream.
-Embedded cover art is allowed.
+`AdditionalAudioInputConverter` принимает AMR, APE, AU, CAF, DSF, DTS,
+E-AC-3 (`.eac3`), TTA и WavPack (`.wv`). Он использует ffprobe, чтобы проверить, что
+контейнер соответствует расширению и FFmpeg может декодировать первый аудио-поток.
+Встроенная обложка разрешена.
 
-Choose WAV or FLAC to keep surround sound. WAV supports up to 32-bit PCM,
-including floating-point audio. The Docker build encodes FLAC at up to 24 bits.
-FFmpeg converts DSF to PCM and resamples rates above 655,350 Hz to 352,800 Hz
-for FLAC. MP3 keeps mono and stereo audio and mixes surround sound to stereo.
+Выбирайте WAV или FLAC, чтобы сохранить объёмный звук. WAV поддерживает до 32-битного PCM,
+включая плавающую точку. Сборка Docker кодирует FLAC до 24 бит.
+FFmpeg конвертирует DSF в PCM и передискретизирует частоты выше 655 350 Hz до 352 800 Hz
+для FLAC. MP3 сохраняет моно и стерео-аудио и сводит объёмный звук к стерео.
 
-Run `python3 -m pytest backend/tests/converters/test_audio_input.py` to check
-all 27 conversions. The samples use different tones per channel so the tests
-can detect swapped channels as well as changes in duration or layout.
+Выполните `python3 -m pytest backend/tests/converters/test_audio_input.py`, чтобы проверить
+все 27 конвертаций. Образцы используют разные тоны на канал, поэтому тесты
+могут обнаружить перепутанные каналы, а также изменения длительности или раскладки.
 
-## Outlook messages to EML
+## Сообщения Outlook в EML
 
-Choose EML for an Outlook MSG email to keep its headers, plain text and HTML
-bodies, inline images and file attachments together. Embedded Outlook emails
-become named EML attachments. Outlook contacts and calendar items are unsupported.
+Выберите EML для письма Outlook MSG, чтобы сохранить его заголовки, текстовые и HTML-тела,
+встроенные изображения и файловые вложения вместе. Вложенные письма Outlook
+становятся именованными EML-вложениями. Контакты Outlook и элементы календаря не поддерживаются.
 
-`EmailConverter` uses `extract-msg` to reconstruct the MIME message. It keeps
-image references in the HTML and writes the image bytes as related MIME parts.
-The original wire encoding and digital signatures may not survive reconstruction.
+`EmailConverter` использует `extract-msg` для восстановления MIME-сообщения. Он сохраняет
+ссылки на изображения в HTML и записывает байты изображений как смежные MIME-части.
+Исходная проводная кодировка и цифровые подписи могут не пережить восстановление.
 
-Run `python3 -m pytest backend/tests/converters/test_email_convert.py` to reopen
-the exported messages and compare their contents with the MSG samples.
+Выполните `python3 -m pytest backend/tests/converters/test_email_convert.py`, чтобы повторно открыть
+экспортированные сообщения и сравнить их содержимое с образцами MSG.

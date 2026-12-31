@@ -1,0 +1,82 @@
+**Language:** [Русский](README.md) | English
+
+<h1>
+  <picture height=23px>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-black.svg" height=23px />
+    <img alt="Transmute logo, a small flask" src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
+  </picture>
+  Transmute
+</h1>
+
+[![License](https://img.shields.io/badge/license-MIT-green?logo=git&logoColor=white)](https://github.com/Kastilio/transmute/blob/main/LICENSE)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/Kastilio/transmute/blob/main/docker-compose.yml)
+
+![GitHub repo size](https://img.shields.io/github/repo-size/Kastilio/transmute?logo=github&logoColor=white&color=gray&cacheSeconds=14400)
+
+**Transmute** is a free, open-source, self-hosted file conversion and compression tool built for privacy and automation. Convert images, video, audio, documents, spreadsheets, subtitles, and fonts entirely locally, or compress supported files to make them smaller without sending anything to a third party. Deploy in seconds with Docker, with no file size limits, no watermarks, and no external access to your files.
+
+## Screenshots
+| Workspace | Uploaded Files | Previously Converted | Settings |
+| --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
+
+Want to support us or follow along? Give us a star or jump in and contribute!
+
+## Features
+
+- **Privacy first**: Files are processed on your own server and never sent to third parties
+- **OIDC / SSO** works with providers such as Authentik.
+- **Large files** can be uploaded without an application size limit. Processing depends on available memory and disk space.
+- **100+ formats supported**: Images, video, audio, documents, spreadsheets, subtitles, and fonts
+- **Built-in authentication**: User accounts, role-based access, and API key support out of the box
+- **Docker ready**: Deploy with a single command, no complex setup required
+- **REST API**: Automate and integrate file conversions via the built-in OpenAPI-documented API
+- **Multiple themes**: Eight built-in themes with optional automatic light and dark mode switching
+
+> [!WARNING]
+> **Think carefully before exposing Transmute to the public internet / WAN.**
+> Transmute includes built-in authentication and per-user data isolation, but is designed for trusted networks. If you expose it beyond your LAN, place it behind a reverse proxy with TLS and rate limiting. The maintainers are not responsible for security issues arising from your deployment configuration.
+
+## Quickstart
+```bash
+wget "https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/docker-compose.yml" && docker compose up -d
+```
+Then visit [localhost:3313](http://localhost:3313)
+
+## What Does Transmute Replace?
+*For the record, I love all of these services and use them all frequently. Transmute is not up to par with any of them yet. But it will be!*
+| Service | No Size Limits | Private | Free API |
+| ------- | -------------- | ------- | -------- |
+| [CloudConvert.com](https://cloudconvert.com/) | ❌ | ❌ | ❌ |
+| [FreeConvert.com](https://www.freeconvert.com/) | ❌ | ❌ | ❌ |
+| [Convertio.co](https://convertio.co/) | ❌ | ❌ | ❌ |
+| [Vert.sh](https://vert.sh/) | ✅ | ✅ | ❌ |
+| [ConvertX](https://github.com/C4illin/ConvertX) | ✅ | ✅ | ❌ |
+| **Transmute** | ✅ | ✅ | ✅ |
+
+## Supported Formats
+
+The full list of supported formats and conversion pairs is available in the app's API documentation (see the "API Documentation" section below).
+
+## Themes
+
+| Dark Theme       | Screenshot | Light Theme      | Screenshot |
+| ---------------- | ---------- | ---------------- | ---------- |
+| Rubedo (Default) | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/albedo.png" width=100%> |
+| Citrinitas       | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/aurora.png" width=100%> |
+| Viriditas        | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/caelum.png" width=100%> |
+| Nigredo          | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/argentum.png" width=100%> |
+
+## API Documentation
+When the app is running the API docs are available at http://TRANSMUTE_IP:3313/api/docs
+
+## Contributing
+
+Transmute is human-led and maintainer-reviewed. See the [contributing guide](https://github.com/Kastilio/transmute?tab=contributing-ov-file) for how to get involved.
+
+### Our Awesome Contributors
+
+<a href="https://github.com/Kastilio/transmute/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Kastilio/transmute" alt="Image with all contributors"/>
+</a>

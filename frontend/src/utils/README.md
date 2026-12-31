@@ -1,32 +1,34 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Utils
 
-This folder contains shared frontend utility code.
+В этой папке находится общий утилитарный код frontend.
 
-## Purpose
+## Назначение
 
-- Centralize browser-facing helper logic used across pages and components.
-- Keep API requests, auth token handling, error normalization, and download helpers consistent.
+- Сосредоточить вспомогательную логику уровня браузера, используемую на страницах и в компонентах.
+- Обеспечить единообразие API-запросов, обработки токена аутентификации, нормализации ошибок и хелперов загрузки.
 
-## Contents
+## Содержимое
 
-- `api.ts`: fetch wrappers, auth token storage, auth-expiry signaling, and typed response helpers.
-- `download.ts`: file download helpers used by feature pages.
+- `api.ts`: обёртки над fetch, хранение токена аутентификации, сигнализирование об истечении сессии и типизированные хелперы ответов.
+- `download.ts`: хелперы загрузки файлов, используемые страницами функциональности.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Put generic helpers here only when they are used by more than one component or page, or when they enforce a frontend-wide convention.
-- Extend `api.ts` when backend communication patterns need to stay consistent across the app.
-- Keep helpers framework-light; they should support React code without depending on component state directly.
+- Размещайте здесь универсальные хелперы только когда они используются более чем одним компонентом или страницей, либо когда задают соглашённое правило всего frontend.
+- Расширяйте `api.ts`, когда шаблоны взаимодействия с бэкендом должны оставаться единообразными в рамках всего приложения.
+- Делайте хелперы легковесными по отношению к фреймворку: они должны поддерживать код React, не завися напрямую от состояния компонентов.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Reuse `apiFetch`, `apiJson`, and related helpers instead of calling `fetch` directly in new code unless there is a specific reason not to.
-- Keep auth token behavior centralized so session expiry stays consistent across the app.
-- Normalize errors here when multiple screens need the same failure handling pattern.
-- Avoid adding feature-specific business logic to utility modules.
+- В новом коде переиспользуйте `apiFetch`, `apiJson` и связанные хелперы вместо вызова `fetch` напрямую, если нет конкретной причины этого не делать.
+- Держите поведение токена аутентификации централизованным, чтобы истечение сессии оставалось единообразным во всём приложении.
+- Нормализуйте ошибки здесь, когда нескольким экранам нужен один и тот же шаблон обработки сбоев.
+- Не добавляйте в утилитарные модули бизнес-логику, привязанную к конкретной функциональности.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update a reusable helper.
-2. Replace duplicated page-level code with the shared helper.
-3. Keep inputs and outputs explicit so the helper remains easy to test and reuse.
+1. Добавьте или обновите переиспользуемый хелпер.
+2. Замените дублирующийся код на уровне страниц этим общим хелпером.
+3. Делайте входы и выходы явными, чтобы хелпер оставался простым в тестировании и переиспользовании.
