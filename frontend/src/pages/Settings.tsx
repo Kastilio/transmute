@@ -109,6 +109,7 @@ const LANGUAGE_LABELS: Record<(typeof SUPPORTED_LANGUAGES)[number], string> = {
   el: 'Ελληνικά',
   ko: '한국어',
   ar: 'العربية',
+  ru: 'Русский',
 }
 
 const BROWSER_DEFAULT_LANGUAGE = 'browser-default'
