@@ -2,9 +2,9 @@
 
 <h1>
   <picture height=23px>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-black.svg" height=23px />
-    <img alt="Логотип Transmute, небольшая колба" src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/brand/beaker-white.svg" height=23px />
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/brand/beaker-white.svg" height=23px />
+    <source media="(prefers-color-scheme: light)" srcset="../assets/brand/beaker-black.svg" height=23px />
+    <img alt="Логотип Transmute, небольшая колба" src="../assets/brand/beaker-white.svg" height=23px />
   </picture>
   Transmute
 </h1>
@@ -19,7 +19,7 @@
 ## Скриншоты
 | Рабочая область | Загруженные файлы | Ранее конвертированные | Настройки |
 | --- | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/workspace.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/files.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/jobs.png" width=100%> | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/settings.png" width=100%> |
+| <img src="../assets/screenshots/workspace.png" width=100%> | <img src="../assets/screenshots/files.png" width=100%> | <img src="../assets/screenshots/jobs.png" width=100%> | <img src="../assets/screenshots/settings.png" width=100%> |
 
 ## Возможности
 
@@ -61,10 +61,10 @@ wget "https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/docke
 
 | Тёмная тема      | Скриншот | Светлая тема     | Скриншот |
 | ---------------- | ---------- | ---------------- | ---------- |
-| Rubedo (по умолчанию) | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/albedo.png" width=100%> |
-| Citrinitas       | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/aurora.png" width=100%> |
-| Viriditas        | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/caelum.png" width=100%> |
-| Nigredo          | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="https://raw.githubusercontent.com/Kastilio/transmute/refs/heads/main/assets/screenshots/argentum.png" width=100%> |
+| Rubedo (по умолчанию) | <img src="../assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="../assets/screenshots/albedo.png" width=100%> |
+| Citrinitas       | <img src="../assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="../assets/screenshots/aurora.png" width=100%> |
+| Viriditas        | <img src="../assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="../assets/screenshots/caelum.png" width=100%> |
+| Nigredo          | <img src="../assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="../assets/screenshots/argentum.png" width=100%> |
 
 ## Документация API
 Когда приложение запущено, документация API доступна по адресу http://TRANSMUTE_IP:3313/api/docs
