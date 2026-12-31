@@ -1,106 +1,107 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Tests
 
-This package contains backend tests and test fixtures.
+Этот пакет содержит тесты бэкенда и тестовые фикстуры.
 
-## Purpose
+## Назначение
 
-- Verify shared backend behavior, especially reusable helper logic and safety checks.
-- Store fixture files used by backend tests.
-- Keep test code separate from production modules while still following backend package boundaries.
+- Проверять общее поведение бэкенда, особенно переиспользуемую логику хелперов и проверки безопасности.
+- Хранить файлы-фикстуры, используемые тестами бэкенда.
+- Держать тестовый код отдельно от модулей продакшена, соблюдая при этом границы пакетов бэкенда.
 
-## Contents
+## Состав
 
-- `core/`: tests for shared helper and validation behavior.
-- `fixtures/`: sample files used by media detection and related tests.
-- `__init__.py`: package marker.
+- `core/`: тесты общего поведения хелперов и валидации.
+- `fixtures/`: образцы файлов, используемые тестами определения media и связанными с ними.
+- `__init__.py`: маркер пакета.
 
-## Related Test Setup
+## Связанная настройка тестов
 
-- `backend/conftest.py` defines shared fixtures such as temporary directories and in-memory DB state.
-- `backend/pytest.ini` sets `pythonpath = .` so backend modules can be imported directly during test runs.
+- `backend/conftest.py` определяет общие фикстуры, такие как временные директории и состояние БД в памяти.
+- `backend/pytest.ini` задаёт `pythonpath = .`, чтобы модули бэкенда могли импортироваться напрямую во время запуска тестов.
 
-## Live API flows
+## Живые потоки API
 
-The [API flow workflow](../../.github/workflows/api-flow-tests.yml) runs on
-relevant PRs, weekly and on manual dispatch. It builds the runtime image
-and uses HTTP over container loopback with the actual SQLite database and
-background workers. The container has no external network or persistent
-storage. Each test gets its own guest session.
+Workflow [API flow workflow](../../.github/workflows/api-flow-tests.yml) запускается
+на соответствующих PR, еженедельно и по ручному запуску. Он собирает образ времени выполнения
+и использует HTTP через loopback контейнера с реальной базой данных SQLite и
+фоновыми воркерами. У контейнера нет внешней сети или постоянного
+хранилища. Каждый тест получает свою гостевую сессию.
 
-Use **Run workflow** on [API flow tests](https://github.com/transmute-app/transmute/actions/workflows/api-flow-tests.yml)
-to exercise the full suite. The workflow sets `TRANSMUTE_API_FLOW_TESTS=1`
-only in the test process. The suite requires a fresh installation and is
-excluded from `make test-backend`. Leave the flag unset on your workstation.
+Используйте **Run workflow** на [API flow tests](https://github.com/Kastilio/transmute/actions/workflows/api-flow-tests.yml),
+чтобы запустить весь набор. Workflow устанавливает `TRANSMUTE_API_FLOW_TESTS=1`
+только в тестовом процессе. Набору требуется свежая установка, и он
+исключён из `make test-backend`. Не задавайте этот флаг на своей рабочей станции.
 
-Add a case under `backend/tests/flows/` for new API behavior. For another
-single-output conversion, add a sample and output format to the table in
-`test_conversions.py`. Reuse the client's bounded job polling and the
-existing file validators. Leave exhaustive format coverage to the extended
-tests. On failure, check the job summary for the request path or job status
-and the pytest log for the failing step.
+Добавляйте кейс в `backend/tests/flows/` для нового поведения API. Для ещё одной
+конвертации с единственным выходом добавьте образец и выходной формат в таблицу в
+`test_conversions.py`. Переиспользуйте ограниченное опрашивание задач на стороне клиента
+и существующие валидаторы файлов. Оставляйте исчерпывающее покрытие форматов
+расширенным тестам. При сбое проверяйте сводку задачи на предмет пути запроса или статуса задачи,
+а лог pytest — на предмет сбойного шага.
 
-## Extended conversion and compression tests
+## Расширенные тесты конвертации и сжатия
 
-`make test-backend` skips the two suites that process real files from `assets/samples/`.
-Run them locally with `make test-conversions` or `make test-compressions`.
-The available cases depend on the tools installed when pytest collects the tests.
-The Docker workflow sets `TRANSMUTE_REQUIRE_ALL_TOOLS=1` to fail collection
-if any exported converter or compressor cannot register. Local runs leave
-this unset so developers can work with a subset of the tools.
-For a full run without loading your machine, use **Run workflow** on the
-[extended tests page](https://github.com/transmute-app/transmute/actions/workflows/extended-tests.yml)
-and select your branch.
+`make test-backend` пропускает два набора, которые обрабатывают реальные файлы из `assets/samples/`.
+Запускайте их локально через `make test-conversions` или `make test-compressions`.
+Доступные кейсы зависят от инструментов, установленных в момент сбора тестов pytest.
+Docker-workflow устанавливает `TRANSMUTE_REQUIRE_ALL_TOOLS=1`, чтобы сбор завершался ошибкой,
+если какой-либо экспортируемый конвертер или компрессор не может зарегистрироваться. При локальных запусках
+этот флаг не задаётся, чтобы разработчики могли работать с подмножеством инструментов.
+Для полного запуска без нагрузки на вашу машину используйте **Run workflow** на
+странице [extended tests page](https://github.com/Kastilio/transmute/actions/workflows/extended-tests.yml)
+и выберите свою ветку.
 
-The suites check registered inputs against the samples, reopen supported
-outputs, and exercise extra presets on representative files. They also check
-invalid inputs, compression effectiveness and lossless image and audio round
-trips. Add a sample when registering a new input format.
+Наборы проверяют зарегистрированные входные форматы по образцам, повторно открывают
+поддерживаемые выходные файлы и запускают дополнительные пресеты на репрезентативных файлах. Они также проверяют
+недопустимые входные данные, эффективность сжатия и round-trip-проверки изображений и аудио без потерь. Добавляйте образец при регистрации нового входного формата.
 
-The [extended workflow](../../.github/workflows/extended-tests.yml) uses the Docker
-image's backend dependencies and runs both suites in parallel. Each shard
-lists failures, skip reasons and its ten slowest tests in the run summary.
-Open the job logs for full pytest output. Scheduled failures also open or
-update a GitHub issue with links to the failed jobs and the same failure
-details. Manual runs leave results in Actions.
+[Extended workflow](../../.github/workflows/extended-tests.yml) использует зависимости
+бэкенда из Docker-образа и запускает оба набора параллельно. Каждый шард
+перечисляет сбои, причины пропуска и десять самых медленных тестов в сводке запуска.
+Открывайте логи задач для полного вывода pytest. Плановые сбои также создают или
+обновляют issue в GitHub со ссылками на упавшие задачи и теми же деталями
+сбоя. Ручные запуски оставляют результаты в Actions.
 
-### Pull request selection
+### Выбор для pull request
 
-On PRs into `main`, the workflow compares the tested merge with its base.
-Frontend, documentation and ordinary unit-test changes alone skip Docker.
-For a manual preview, enter one repository-relative path in the workflow's
-optional `target` field. Leave it blank for a full run.
+На PR в `main` workflow сравнивает тестируемое слияние с его базой.
+Изменения только во фронтенде, документации и обычных юнит-тестах пропускают Docker.
+Для ручного предпросмотра введите один путь относительно корня репозитория в необязательное
+поле `target` workflow. Оставьте его пустым для полного запуска.
 
-| Changed path | Real-file cases |
+| Изменённый путь | Кейсы с реальными файлами |
 | --- | --- |
-| Converter or compressor module | Every registered implementation defined there and its transitive consumers |
-| Shared helper or worker | Implementations that import it or reference the worker filename |
-| New or modified sample | All routes and presets using the sample in either suite |
-| Interface, package initializer, deleted module or unrecognized helper | Entire corresponding suite |
-| Shared backend logic, dependencies, Docker inputs, workflow or deleted sample | Both suites |
+| Модуль конвертера или компрессора | Каждая зарегистрированная реализация, определённая там, и её транзитивные потребители |
+| Общий хелпер или воркер | Реализации, которые импортируют его или ссылаются на имя файла воркера |
+| Новый или изменённый образец | Все маршруты и пресеты, использующие образец в любом из наборов |
+| Интерфейс, инициализатор пакета, удалённый модуль или нераспознанный хелпер | Весь соответствующий набор |
+| Общая логика бэкенда, зависимости, входные данные Docker, workflow или удалённый образец | Оба набора |
 
-The selector collects both suites in Docker, unions the affected cases and
-includes registry checks, round trips and negative tests in each selected suite.
-An affected registered implementation or changed sample without any cases fails
-planning. Keep dependencies explicit. The selector follows Python imports and
-literal worker filenames, so dynamically constructed references need a selector
-test or a broader fallback.
+Селектор собирает оба набора в Docker, объединяет затронутые кейсы
+и включает проверки реестра, round-trip-проверки и негативные тесты в каждом выбранном наборе.
+Затронутая зарегистрированная реализация или изменённый образец без каких-либо кейсов приводит к
+сбою планирования. Делайте зависимости явными. Селектор отслеживает импорты Python и
+буквальные имена файлов воркеров, поэтому ссылки, собираемые динамически, требуют теста
+селектора или более широкого резервного варианта.
 
-Targeted runs use full-run timings from `main` and aim for four minutes of
-test work per shard, capped at 14 conversion and two compression shards.
-Without matching history, the planner assigns about 50 cases per shard up to
-those caps. The planner sends the same test-to-shard mapping to every worker.
-Targeted runs never publish timings for future runs.
+Целевые запуски используют тайминги полного запуска из `main` и нацелены на четыре минуты
+тестовой работы на шард, с ограничением в 14 шардов конвертации и двух — сжатия.
+Без совпадающей истории планировщик назначает около 50 кейсов на шард в пределах
+этих ограничений. Планировщик отправляет одно и то же распределение тестов по шардам каждому воркеру.
+Целевые запуски никогда не публикуют тайминги для будущих запусков.
 
-### Full runs
+### Полные запуски
 
-Weekly and untargeted manual runs use all 14 conversion and two compression
-shards, with timing history from the same branch. In either mode, each suite
-assigns the longest tests first to the shard with the least estimated work.
-New cases use the suite mean. Without matching history, pytest falls back to
-round-robin. Timing artifacts expire after 21 days.
+Еженедельные и нетаргетированные ручные запуски используют все 14 шардов конвертации и два шарда сжатия
+с историей таймингов из той же ветки. В обоих режимах каждый набор
+назначает самые долгие тесты первыми шарду с наименьшей оценкой работы.
+Для новых кейсов используется среднее по набору. Без совпадающей истории pytest переключается на
+round-robin. Артефакты таймингов истекают через 21 день.
 
-To reproduce a shard, use the same commit, dependencies and timing snapshot.
-Find the previous run ID in **Load previous test durations** and run:
+Чтобы воспроизвести шард, используйте тот же коммит, зависимости и снимок таймингов.
+Найдите идентификатор предыдущего запуска в **Load previous test durations** и выполните:
 
 ```bash
 gh run download "$PREVIOUS_RUN_ID" -p 'extended-timings-*' -D history
@@ -108,25 +109,25 @@ jq -s 'add' history/*/timings.json > history.json
 PYTEST_ADDOPTS="--shard 3 14 --shard-timings history.json" make test-conversions
 ```
 
-Omit `--shard-timings history.json` for a round-robin run.
+Опустите `--shard-timings history.json` для запуска round-robin.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Group tests by the backend package they exercise.
-- Prefer small focused tests with explicit fixture setup.
-- Put reusable pytest fixtures in `backend/conftest.py` instead of duplicating setup in each test module.
-- Add files to `fixtures/` only when the behavior depends on actual file contents or extensions.
+- Группируйте тесты по пакету бэкенда, который они проверяют.
+- Предпочитайте небольшие сфокусированные тесты с явной настройкой фикстур.
+- Размещайте переиспользуемые pytest-фикстуры в `backend/conftest.py`, а не дублируйте настройку в каждом тестовом модуле.
+- Добавляйте файлы в `fixtures/` только когда поведение зависит от реального содержимого или расширений файлов.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Match test names to the behavior under test, not to implementation details.
-- When a helper accepts both raise and no-raise modes, test both paths.
-- Use temporary directories or in-memory database state for side-effect-heavy tests.
-- Keep fixture files minimal but realistic enough to exercise format detection and path validation.
+- Сопоставляйте имена тестов с проверяемым поведением, а не с деталями реализации.
+- Когда хелпер принимает оба режима — с выбросом исключения и без, тестируйте оба пути.
+- Используйте временные директории или состояние базы данных в памяти для тестов с большим количеством побочных эффектов.
+- Делайте файлы-фикстуры минимальными, но достаточно реалистичными, чтобы проверять определение формата и валидацию путей.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update a test module under the package area being changed.
-2. Reuse fixtures from `backend/conftest.py` where possible.
-3. Add fixture files to `fixtures/` only if synthetic in-memory inputs are not enough.
-4. Run the affected backend tests before merging changes.
+1. Добавьте или обновите тестовый модуль в соответствующей области пакета, которую меняете.
+2. По возможности переиспользуйте фикстуры из `backend/conftest.py`.
+3. Добавляйте файлы-фикстуры в `fixtures/` только если синтетических входных данных в памяти недостаточно.
+4. Запустите затронутые тесты бэкенда перед слиянием изменений.

@@ -1,35 +1,37 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Background
 
-This package contains background maintenance tasks that run outside the request-response path.
+Этот пакет содержит фоновые задачи обслуживания, выполняемые вне цикла «запрос-ответ».
 
-## Purpose
+## Назначение
 
-- House long-running or periodic jobs that should not live inside API route handlers.
-- Perform operational cleanup work for uploaded files, converted files, and related metadata.
-- Provide thread entrypoints that can be started by the application bootstrap code.
+- Размещать длительные или периодические задачи, которые не должны находиться внутри обработчиков маршрутов API.
+- Выполнять операционную очистку загруженных файлов, конвертированных файлов и связанных метаданных.
+- Предоставлять точки входа потоков, которые могут быть запущены кодом инициализации приложения.
 
-## Contents
+## Состав
 
-- `cleanup.py`: periodic cleanup loop for uploaded and converted file records, including conversion relation cleanup.
-- `__init__.py`: exports the background thread factory used by the app startup path.
+- `cleanup.py`: периодический цикл очистки записей о загруженных и конвертированных файлах, включая очистку связей конверсий.
+- `__init__.py`: экспортирует фабрику фоновых потоков, используемую путём запуска приложения.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Keep background jobs idempotent where possible. They may run repeatedly for the lifetime of the server.
-- Use module loggers with `logging.getLogger(__name__)` instead of `print()` so logs follow the central uvicorn-style logging config.
-- Avoid request-scoped assumptions. Background tasks should create or receive their own DB access objects.
-- Keep scheduling concerns simple here. If a task needs configuration, read it from `SettingsDB` or `core.get_settings()`.
+- По возможности делайте фоновые задачи идемпотентными. Они могут выполняться многократно в течение всего времени работы сервера.
+- Используйте модульные логгеры через `logging.getLogger(__name__)` вместо `print()`, чтобы логи следовали центральной конфигурации логирования в стиле uvicorn.
+- Избегайте предположений о привязке к запросу. Фоновые задачи должны создавать или получать собственные объекты доступа к БД.
+- Держите вопросы планирования расписания здесь простыми. Если задаче нужна конфигурация, читайте её из `SettingsDB` или `core.get_settings()`.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Put task logic in small functions that can be tested independently from the infinite loop.
-- Reserve thread creation for thin wrapper functions such as `get_upload_cleanup_thread()`.
-- Be careful with file deletion and database mutations: always clean both disk state and metadata consistently.
-- If a task grows beyond a small maintenance loop, split the reusable logic from the scheduler wrapper.
+- Размещайте логику задач в небольших функциях, которые можно тестировать независимо от бесконечного цикла.
+- Оставляйте создание потоков за тонкими функциями-обёртками, такими как `get_upload_cleanup_thread()`.
+- Будьте осторожны с удалением файлов и изменением базы данных: всегда согласованно очищайте и состояние на диске, и метаданные.
+- Если задача разрастается больше небольшого цикла обслуживания, отделите переиспользуемую логику от обёртки планировщика.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Add or update a pure task function that performs one pass of work.
-2. Wrap it in a loop or thread entrypoint only if the task must run continuously.
-3. Log failures with the module logger.
-4. Add tests around the task logic where practical.
+1. Добавьте или обновите чистую функцию задачи, выполняющую один проход работы.
+2. Оборачивайте её в цикл или точку входа потока только если задача должна выполняться непрерывно.
+3. Логируйте сбои через модульный логгер.
+4. По возможности добавляйте тесты для логики задачи.

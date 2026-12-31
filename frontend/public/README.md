@@ -1,25 +1,27 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Public
 
-This folder contains static assets that Vite serves directly without passing through the React build pipeline.
+В этой папке находятся статические ассеты, которые Vite раздаёт напрямую, минуя сборочный конвейер React.
 
-## Purpose
+## Назначение
 
-- Store files that must keep stable public paths at runtime.
-- Hold app icons and other browser-facing assets referenced by HTML, manifests, or metadata.
+- Хранение файлов, которые должны сохранять стабильные публичные пути во время выполнения.
+- Хранение иконок приложения и других ассетов, доступных браузеру и используемых в HTML, манифестах или метаданных.
 
-## Contents
+## Содержимое
 
-- `icons/`: icon files used by the app shell and browser integration points.
-- `site.webmanifest`: install metadata for browsers and home-screen launches.
+- `icons/`: файлы иконок, используемые оболочкой приложения и точками интеграции с браузером.
+- `site.webmanifest`: метаданные для установки в браузеры и запуска с домашнего экрана.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Put assets here only when they need a fixed URL in the built frontend.
-- Prefer `src/` imports for images or assets that should participate in bundling, hashing, or tree-shaking.
-- Keep filenames stable when they are referenced by `index.html`, browser metadata, or external tooling.
+- Размещайте ассеты здесь только тогда, когда им нужен фиксированный URL в собранном frontend.
+- Для изображений и ассетов, которые должны участвовать в бандлинге, хешировании или tree-shaking, используйте импорты из `src/`.
+- Сохраняйте стабильность имён файлов, на которые ссылаются `index.html`, браузерные метаданные или внешние инструменты.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Avoid storing generated build output here.
-- Keep assets optimized before committing them.
-- If an asset is only used by one React component, it usually belongs under `src` instead.
+- Не храните здесь сгенерированный результат сборки.
+- Оптимизируйте ассеты перед их коммитом.
+- Если ассет используется только одним компонентом React, обычно его место в `src`.

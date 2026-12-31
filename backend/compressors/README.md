@@ -1,38 +1,40 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Compressors
 
-This package contains the concrete file compression implementations used by Transmute.
+Этот пакет содержит конкретные реализации сжатия файлов, используемые Transmute.
 
-## Purpose
+## Назначение
 
-- Define compressor classes for each supported toolchain or format family.
-- Reduce the size of a file without changing its format.
-- Expose compressor classes for automatic discovery by the registry.
+- Определять классы компрессоров для каждой поддерживаемой инструментальной цепочки или семейства форматов.
+- Уменьшать размер файла без изменения его формата.
+- Предоставлять классы компрессоров для автоматического обнаружения реестром.
 
-## Contents
+## Состав
 
-- `compressor_interface.py`: base contract for all compressor implementations.
-- `*_compress.py`: concrete compressors backed by tools such as Ghostscript, FFmpeg, Pillow, and others.
-- `__init__.py`: re-exports compressor classes so the registry can inspect the package and auto-register supported compressors.
+- `compressor_interface.py`: базовый контракт для всех реализаций компрессоров.
+- `*_compress.py`: конкретные компрессоры на основе таких инструментов, как Ghostscript, FFmpeg, Pillow и других.
+- `__init__.py`: реэкспортирует классы компрессоров, чтобы реестр мог проверить пакет и автоматически зарегистрировать поддерживаемые компрессоры.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Implement new compressors as subclasses of `CompressorInterface`.
-- Define `supported_formats` on each compressor class. Input format equals output format; format-changing operations belong in `converters/`.
-- Override `can_register()` when a compressor depends on a non-Python binary or optional runtime dependency.
-- Lazy-import optional pip dependencies inside `compress()` so `compressors/__init__.py` stays importable in minimal environments.
+- Реализуйте новые компрессоры как подклассы `CompressorInterface`.
+- Определяйте `supported_formats` для каждого класса компрессора. Входной формат равен выходному; операции, меняющие формат, относятся к `converters/`.
+- Переопределяйте `can_register()`, если компрессор зависит от не-Python бинарного файла или необязательной зависимости времени выполнения.
+- Выполняйте ленивый импорт необязательных pip-зависимостей внутри `compress()`, чтобы `compressors/__init__.py` оставался импортируемым в минимальных средах.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- Make the compressor responsible for filesystem output creation under the provided output directory.
-- Normalize formats using the interface's existing alias handling instead of duplicating extension mapping logic.
-- Return a list of produced output paths from `compress()`, even when the compressor usually emits one file.
-- Avoid importing the registry from compressor modules to prevent circular dependencies.
-- If a compressor offers compression-level presets, populate `formats_with_compression_levels` with the formats those presets apply to.
+- Возлагайте на компрессор ответственность за создание выходных файлов в файловой системе в переданной выходной директории.
+- Нормализуйте форматы, используя существующую обработку алиасов из интерфейса, а не дублируя логику сопоставления расширений.
+- Возвращайте из `compress()` список созданных выходных путей, даже если компрессор обычно выдаёт один файл.
+- Не импортируйте реестр из модулей компрессоров, чтобы избежать циклических зависимостей.
+- Если компрессор предлагает пресеты уровней сжатия, заполните `formats_with_compression_levels` форматами, к которым применяются эти пресеты.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Create a new `*_compress.py` module with a `CompressorInterface` subclass.
-2. Add the class to `__init__.py` so registry auto-discovery can see it.
-3. Implement `can_compress()` and `compress()`.
-4. Implement `can_register()` if external binaries or optional libraries are required.
-5. Add tests for the new format mapping or compression behavior where feasible.
+1. Создайте новый модуль `*_compress.py` с подклассом `CompressorInterface`.
+2. Добавьте класс в `__init__.py`, чтобы автоматическое обнаружение реестра могло его увидеть.
+3. Реализуйте `can_compress()` и `compress()`.
+4. Реализуйте `can_register()`, если требуются внешние бинарные файлы или необязательные библиотеки.
+5. По возможности добавьте тесты для нового сопоставления форматов или поведения сжатия.

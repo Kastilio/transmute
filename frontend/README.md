@@ -1,38 +1,40 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Transmute Frontend
 
-React + TypeScript + Vite + Tailwind CSS frontend for Transmute file conversion service.
+Frontend сервиса конвертации файлов Transmute на React + TypeScript + Vite + Tailwind CSS.
 
-## Development
+## Разработка
 
-Use Node.js 26 to match CI and the Docker build. The Vite plugin for Tailwind CSS 4
-reads the theme definitions and source paths from `src/index.css`.
+Используйте Node.js 26, чтобы соответствовать CI и сборке Docker. Плагин Vite для Tailwind CSS 4
+читает определения темы и пути к исходникам из `src/index.css`.
 
-Install dependencies:
+Установка зависимостей:
 ```bash
 npm install
 ```
 
-Run development server:
+Запуск сервера разработки:
 ```bash
 npm run dev
 ```
 
-## Build
+## Сборка
 
-Build for production:
+Сборка для продакшена:
 ```bash
 npm run build
 ```
 
-This will generate static files in the `dist/` directory that can be served by FastAPI.
+Будут созданы статические файлы в каталоге `dist/`, которые может раздавать FastAPI.
 
-## Preview Production Build
+## Предпросмотр продакшен-сборки
 
 ```bash
 npm run preview
 ```
 
-## Lint
+## Линтинг
 
 ```bash
 npm run lint

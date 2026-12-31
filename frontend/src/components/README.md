@@ -1,34 +1,36 @@
+**Язык:** Русский | [English](README.en.md)
+
 # Components
 
-This folder contains reusable UI components shared across one or more pages.
+В этой папке находятся переиспользуемые UI-компоненты, общие для одной или нескольких страниц.
 
-## Purpose
+## Назначение
 
-- Provide composable building blocks for the app shell and feature screens.
-- Keep page files focused on workflows and state orchestration instead of low-level UI markup.
+- Дают комонируемые строительные блоки для оболочки приложения и экранов функциональности.
+- Позволяют файлам страниц сосредоточиться на сценариях и оркестрации состояния, а не на низкоуровневой UI-разметке.
 
-## Contents
+## Содержимое
 
-- Layout and shell pieces such as `Header.tsx` and `Footer.tsx`.
-- Shared interaction components such as dialogs, previews, and file tables.
+- Элементы макета и оболочки, такие как `Header.tsx` и `Footer.tsx`.
+- Общие интерактивные компоненты: диалоги, предпросмотры и таблицы файлов.
 
-## How To Work In This Folder
+## Как работать в этой папке
 
-- Add a component here when it is reused or clearly reusable across pages.
-- Keep components focused on presentation and localized interaction.
-- Pass data and callbacks in through props rather than reaching into unrelated global state.
-- Extract shared types from a component only when another part of the frontend needs them.
+- Добавляйте компонент сюда, когда он переиспользуется или явно пригоден для переиспользования между страницами.
+- Держите компоненты сфокусированными на presentation и локальном взаимодействии.
+- Передавайте данные и колбэки через props, а не обращайтесь к постороннему глобальному состоянию.
+- Выносите общие типы из компонента только тогда, когда они нужны другой части frontend.
 
-## Practical Guidelines
+## Практические рекомендации
 
-- If a component is only used by one route and is tightly coupled to that route's state, keep it near the page unless reuse becomes clear.
-- Prefer explicit prop names over overly generic component APIs.
-- Keep styling consistent with the current Tailwind and theme token patterns.
-- Avoid duplicating auth, fetch, or routing logic across components when that logic belongs in pages or utilities.
+- Если компонент используется только одним маршрутом и тесно связан с его состоянием, держите его рядом со страницей, пока переиспользование не станет очевидным.
+- Предпочитайте ясные имена props чрезмерно универсальным API компонентов.
+- Сохраняйте стили в рамках текущих шаблонов Tailwind и токенов темы.
+- Не дублируйте логику аутентификации, fetch или маршрутизации между компонентами, если она должна быть на страницах или в утилитах.
 
-## Typical Workflow
+## Типичный рабочий процесс
 
-1. Build the feature in a page first if the shape is still unclear.
-2. Extract stable, reusable UI into `components/`.
-3. Keep the extracted component controlled by props where possible.
-4. Reuse the same component across pages instead of creating near-duplicates.
+1. Сначала соберите функциональность в странице, если её форма ещё неясна.
+2. Вынесите стабильный переиспользуемый UI в `components/`.
+3. По возможности делайте вынесенный компонент управляемым через props.
+4. Переиспользуйте один и тот же компонент на разных страницах вместо создания почти одинаковых копий.
