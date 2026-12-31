@@ -4,7 +4,7 @@
   <picture height=23px>
     <source media="(prefers-color-scheme: dark)" srcset="../assets/brand/beaker-white.svg" height=23px />
     <source media="(prefers-color-scheme: light)" srcset="../assets/brand/beaker-black.svg" height=23px />
-    <img alt="Transmute logo, a small flask" src="../assets/brand/beaker-white.svg" width=18px height=23px />
+    <img alt="Transmute logo, a small flask" src="../assets/brand/beaker-white.svg" width="18" height="23" style="width: 18px; height: 23px; max-width: none;" />
   </picture>
   Transmute
 </h1>
