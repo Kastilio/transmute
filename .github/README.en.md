@@ -12,7 +12,7 @@
 ## Screenshots
 | Workspace | Uploaded Files | Previously Converted | Settings |
 | --- | --- | --- | --- |
-| <img src="../assets/screenshots/workspace.png" width=100%> | <img src="../assets/screenshots/files.png" width=100%> | <img src="../assets/screenshots/jobs.png" width=100%> | <img src="../assets/screenshots/settings.png" width=100%> |
+| <a href="../assets/screenshots/workspace.png" target="_blank"><img src="../assets/screenshots/workspace.png" width=100%></a> | <a href="../assets/screenshots/files.png" target="_blank"><img src="../assets/screenshots/files.png" width=100%></a> | <a href="../assets/screenshots/jobs.png" target="_blank"><img src="../assets/screenshots/jobs.png" width=100%></a> | <a href="../assets/screenshots/settings.png" target="_blank"><img src="../assets/screenshots/settings.png" width=100%></a> |
 
 ## Features
 
@@ -54,10 +54,10 @@ The full list of supported formats and conversion pairs is available in the app'
 
 | Dark Theme       | Screenshot | Light Theme      | Screenshot |
 | ---------------- | ---------- | ---------------- | ---------- |
-| Rubedo (Default) | <img src="../assets/screenshots/rubedo.png" width=100%> | Albedo           | <img src="../assets/screenshots/albedo.png" width=100%> |
-| Citrinitas       | <img src="../assets/screenshots/citrinitas.png" width=100%> | Aurora           | <img src="../assets/screenshots/aurora.png" width=100%> |
-| Viriditas        | <img src="../assets/screenshots/viriditas.png" width=100%> | Caelum           | <img src="../assets/screenshots/caelum.png" width=100%> |
-| Nigredo          | <img src="../assets/screenshots/nigredo.png" width=100%> | Argentum | <img src="../assets/screenshots/argentum.png" width=100%> |
+| Rubedo (Default) | <a href="../assets/screenshots/rubedo.png" target="_blank"><img src="../assets/screenshots/rubedo.png" width=100%></a> | Albedo           | <a href="../assets/screenshots/albedo.png" target="_blank"><img src="../assets/screenshots/albedo.png" width=100%></a> |
+| Citrinitas       | <a href="../assets/screenshots/citrinitas.png" target="_blank"><img src="../assets/screenshots/citrinitas.png" width=100%></a> | Aurora           | <a href="../assets/screenshots/aurora.png" target="_blank"><img src="../assets/screenshots/aurora.png" width=100%></a> |
+| Viriditas        | <a href="../assets/screenshots/viriditas.png" target="_blank"><img src="../assets/screenshots/viriditas.png" width=100%></a> | Caelum           | <a href="../assets/screenshots/caelum.png" target="_blank"><img src="../assets/screenshots/caelum.png" width=100%></a> |
+| Nigredo          | <a href="../assets/screenshots/nigredo.png" target="_blank"><img src="../assets/screenshots/nigredo.png" width=100%></a> | Argentum | <a href="../assets/screenshots/argentum.png" target="_blank"><img src="../assets/screenshots/argentum.png" width=100%></a> |
 
 ## API Documentation
 When the app is running the API docs are available at http://TRANSMUTE_IP:3313/api/docs
